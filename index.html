@@ -16,7 +16,7 @@
 
   <link rel="stylesheet" href="./css/reset.css">
   <link rel="stylesheet" href="./css/style.css">
-  <title>js4</title>
+  <title>Cubic Battle</title>
 
   <!-- 辞書（Import Map）を設定してJS側の読み込みエラーを防ぐ -->
   <script type="importmap">
@@ -34,10 +34,88 @@
   <!-- 3D描画エリア -->
   <div id="canvas-container"></div>
 
+  <!-- UI表示 -->
+  <div id="result-overlay">
+
+    <div class="result-overlay-wrap">
+      <div id="winner-text"></div>
+      <div id="score-text"></div>
+      <div id="reset-btn">REMATCH</div>
+    </div>
+
+  </div>
+
+  <!-- OP画面 -->
+  <div id="role-select-overlay">
+
+    <div id="join-btn">
+      <div id="logo-wrap">
+        <img class="logo-img" src="./img/logo_04.png" alt="">
+
+        <!-- <p class="logo-text-01">Cubic Battle</p> -->
+
+        <!-- <div class="op-text-wrap">
+          <p class="logo-text-02">対人限定</p>
+          <p class="logo-text-03">クリックしたキューブと面が接するキューブが自分のカラーに</p>
+          <p class="logo-text-03">全27個のcubeに色がついたら終了</p>
+          <p class="logo-text-03">1st(先攻)・2nd(後攻)をクリックしてバトルを開始</p>
+        </div> -->
+
+      </div>
+      <p class="logo-text-04">PLAYER vs PLAYER<br>SELECT TURN : 1st / 2nd</p>
+      <div id="join-btn-wrap">
+        <div id="join-p1-btn">
+          <img src="./img/1p_down.png" alt="" class="img-default">
+          <img src="./img/1p_up.png" alt="" class="img-hover">
+        </div>
+        <div id="join-p2-btn">
+          <img src="./img/2p_down.png" alt="" class="img-default">
+          <img src="./img/2p_up.png" alt="" class="img-hover">
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <div id="my-role-display"></div>
+
+  <div class="turn">
+    <div id="turn-display"></div>
+  </div>
+
+
+  <!-- チャット -->
+
+   <!-- <div id="chat-container">
+
+     <div id="chat-messages">
+
+     <div id="stamp-area"></div>
+
+     <input id="chat-input" type="text">
+
+     <div id="chat-send-btn"></div>
+   </div> -->
 
 
 
 
+<!-- ------------------------------------------------- -->
+<script type="module">
+  // Import the functions you need from the SDKs you need
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
+  // TODO: Add SDKs for Firebase products that you want to use
+  // https://firebase.google.com/docs/web/setup#available-libraries
+  
+
+  // Your web app's Firebase configuration
+  import { firebaseConfig } from "./firebase-config.js";
+  
+
+  // Initialize Firebase
+  const app = initializeApp(firebaseConfig);
+</script>
+<!-- ------------------------------------------------- -->
 
   <!-- メインプログラムの読み込み -->
   <script type="module" src="./js/main.js"></script>

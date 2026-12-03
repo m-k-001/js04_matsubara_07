@@ -1,348 +1,289 @@
- body {
-   margin: 0;
-   overflow: hidden;
-   background: #0a0a0c;
-   font-family: "Noto Sans JP", sans-serif;
- }
+html {
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+}
 
- /* 1. 画面全体の3Dキャンバス */
- #canvas-container {
-   position: fixed;
-   inset: 0;
-   z-index: 1;
- }
+body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  font-family: "Noto Sans JP", sans-serif;
+  background-color: #121629;
+  /* background-color: #c5c7cf; */
+}
 
- /* アイテムをゲットしたときに表示 */
- .inspect-overlay {
-   pointer-events: none;
-   /* クリックがすり抜ける命令 */
-   position: fixed;
-   /* 3D空間とまったく同じ大きさの透明なスクリーンを作るセット */
-   inset: 0;
-   /* 3D空間とまったく同じ大きさの透明なスクリーンを作るセット */
-   display: none;
-   /* 最初は非表示 */
-   display: flex;
-   flex-direction: column;
-   justify-content: center;
-   align-items: center;
-   z-index: 20;
- }
+/* 1. 画面全体の3Dキャンバス */
+#canvas-container {
+  position: fixed;
+  inset: 0;
+  z-index: 2;
+}
 
- .inspect-title {
-   font-family: "Noto Serif JP", serif;
-   font-size: 100px;
-   color: #ffffff;
- }
+/* 画面UI */
+#result-overlay {
+  width: 100%;
+  height: 100%;
+  display: none;
+  position: fixed;
+  z-index: 10;
+}
 
- .inspect-hint {
-   margin-top: 20px;
-   font-size: 16px;
-   color: #ffffff;
- }
+.result-overlay-wrap {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
 
+#winner-text {
+  font-family: 'Dela Gothic One', sans-serif;
+  font-weight: bold;
+  font-size: 180px;
+  color: #ffffff;
+}
 
- /* 指示や行動履歴表示 */
- .message-text {
-   font-size: 16px;
-   line-height: 1.5;
-   font-weight: 300;
-   text-align: end;
-   color: #ffffff;
-   position: fixed;
-   right: 38px;
-   top: 60%;
-   transform: translateY(-50%);
-   pointer-events: none;
-   z-index: 10;
- }
-
- .message-text div:nth-child(1) {
-   font-size: 20px;
-   margin-bottom: 10px;
- }
-
- .message-text div:nth-child(2) {
-   font-size: 12px;
- }
-
- .message-text div:nth-child(3) {
-   font-size: 12px;
-   margin-bottom: 10px;
- }
-
- .message-text div:nth-child(n+4) {
-   font-size: 14px;
- }
+#score-text {
+  font-family: 'Dela Gothic One', sans-serif;
+  font-weight: bold;
+  font-size: 48px;
+  color: #ffffff;
+  margin-top: 30px;
+  margin-bottom: 50px;
+}
 
 
 
- /* タイトル画面 */
- .title-screen {
-   background-color: #000000;
-   position: fixed;
-   /* 3D空間とまったく同じ大きさの透明なスクリーンを作るセット */
-   inset: 0;
-   /* 3D空間とまったく同じ大きさの透明なスクリーンを作るセット */
-   display: flex;
-   flex-direction: column;
-   justify-content: center;
-   align-items: center;
-   z-index: 100;
- }
+#reset-btn {
+  font-family: 'Dela Gothic One', sans-serif;
+  font-weight: bold;
+  font-size: 34px;
+  color: #ffffff;
+   border: 2px solid #ffffff;
+  padding: 10px 15px 14px 15px;
+  border-radius: 25px;
+  cursor: pointer;
+  
 
- .op-title {
-   font-family: 'Dela Gothic One', sans-serif;
-   color: #ffffff;
-   font-weight: bold;
-   font-size: 60px;
- }
+}
 
- .op-title-sub{
+#reset-btn:hover {
+  background-color: #ffffff;
+  color: #121629;
+}
+
+
+
+
+
+
+
+
+/* OP画面 */
+#role-select-overlay {
+  position: fixed;
+  inset: 0;
+  background: #121629;
+  z-index: 20;
+  /* background-color: #fff; */
+  /* background-image: url(../img/logo.png);
+  background-repeat: no-repeat;    
+  background-position: center;     
+  background-size: contain;        */
+}
+
+
+
+#join-btn {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+#logo-wrap {
+  width: 100%;
+  /* height: 100%; */
+  font-family: 'Dela Gothic One', sans-serif;
+  color: #ffffff;
+  font-weight: bold;
+  display: flex;
+  /* flex-direction: column; */
+  justify-content: center;
+  align-items: center;
+  /* background-color: #505fad; */
+  /* padding: 10px 10px; */
+  /* border-radius: 30px; */
+}
+
+.logo-img {
+  width: 70%;
+}
+
+.op-text-wrap{
+  width: 100%;
+  text-align: center;
+  background-color: #505fad;
+}
+
+.logo-text-01 {
+  font-size: 24px;
+}
+
+.logo-text-02 {
+  font-size: 36px;
+  margin-top: 5px;
+  margin-bottom: 20px;
+}
+
+.logo-text-03 {
+  font-size: 14px;
+  margin-bottom: 10px;
+}
+
+.logo-text-04 {
+  font-family: 'Dela Gothic One', sans-serif;
+  color: #ffffff;
+  font-weight: 900;
+  font-size: 24px;
+  margin-top: 50px;
+  text-align: center;
+  line-height: 1.5;
+}
+
+.logo-text-05 {
+  font-size: 22px;
+}
+
+#join-btn-wrap {
+  /* background-color: #fff; */
+  display: flex;
+}
+
+/* 1p */
+#join-p1-btn,
+#join-p2-btn {
+  position: relative;
+  width: 200px;
+  /* 画像サイズに合わせて調整 */
+  height: 200px;
+  cursor: pointer;
+}
+
+#join-p1-btn img,
+#join-p2-btn img {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  /* アスペクト比を保って枠内に収める */
+}
+
+/* 初期状態：ホバー時画像を透明にする */
+.img-hover {
+  opacity: 0;
+}
+
+/* 1p ホバー時：通常時画像を透明にして、ホバー時画像を表示する */
+#join-p1-btn:hover .img-default {
+  opacity: 0;
+}
+
+#join-p1-btn:hover .img-hover {
+  opacity: 1;
+}
+
+/* 2p ホバー時：通常時画像を透明にして、ホバー時画像を表示する */
+#join-p2-btn:hover .img-default {
+  opacity: 0;
+}
+
+#join-p2-btn:hover .img-hover {
+  opacity: 1;
+}
+
+
+/* 先攻・後攻選択表示 */
+
+#my-role-display img {
+  width: 150px;
+  height: 150px;
+  margin: 20px 30px;
+  /* background-color: #fff; */
+}
+
+.turn {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  display: flex;
+  /* justify-content: center; */
+  align-items: end;
+  /* align-self: flex-end; */
+}
+
+#turn-display{
+  width: 100%;
+}
+
+
+#turn-display img{
+  display: block;
+  width: 300px;
+  margin-bottom: 30px;
+}
+
+/* #turn-display {
+  font-family: 'Dela Gothic One', sans-serif;
+  color: #ffffff;
+  font-weight: bold;
+  font-size: 48px;
+  margin-bottom: 50px;
+  background-color: #505fad;
+  border: 1px solid #ffffff;
+  padding: 10px 30px;
+  border-radius: 30px;
+} */
+
+
+
+
+
+
+
+/* チャット */
+#chat-container {
+  position: fixed;
+  z-index: 30;
+}
+
+#chat-messages {
+  overflow-y: auto;
+  height: 400px;
+}
+
+
+
+.op-title {
+  font-family: 'Dela Gothic One', sans-serif;
+  color: #ffffff;
+  font-weight: bold;
+  font-size: 60px;
+}
+
+.op-title-sub {
   font-family: 'Dela Gothic One', sans-serif;
   background-color: #ffffff;
-   color: #000000;
-   font-weight: 500;
-   font-size: 10px;
-   padding: 2px 18px;
- }
-
- .op-box {
-   background-color: #ffffff;
-   width: 285px;
-   height: 1px;
-   margin: 10px 0;
-
- }
-
- .op-btn {
-   display: flex;
-   gap: 15px;
- }
-
- .btn-start,
- .btn-retry {
-   font-family: 'Dela Gothic One', sans-serif;
-   color: #ffffff;
-   border: #ffffff solid 1px;
-   /* background-color: #d34040; */
-   font-weight: 500;
-   font-size: 20px;
-   padding: 5px 15px;
- }
-
- .btn-start:hover {
-   background-color: #ffffff;
-   color: #000;
- }
-
- .btn-retry:hover {
-   background-color: #ffffff;
-   color: #000;
- }
-
-
- /* セーブ催促ダイアログ */
- .save-dialog {
-  /* dialog のデフォルトスタイルを完全に消去（リセット） */
-   border: none;
-   /* 黒い太枠を消す */
-   background: none;
-   /* 白い背景色を消す */
-   padding: 0;
-   /* 内側のデフォルト余白を消す */
-   color: inherit;
-   /* 文字色を親要素（bodyなど）に合わせる */
-   outline: none;
-   /* 開いた瞬間にでる青いフォーカス枠を消す */
-   max-width: none;
-   /* ブラウザ標準の幅制限を解除 */
-   max-height: none;
-   /* ブラウザ標準の高さ制限を解除 */
-
-   display: flex;
-   flex-direction: column;
-   justify-content: center;
-   align-items: center;
-   gap: 10px;
-
-   border: #ffffff solid 1px;
-   background-color: #000000cc;
-   width: 400px;
-   height: 200px;
- }
-
- .save-dialog-text01{
-  font-size: 26px;
-  color: #ffffff;
-  margin-bottom: 15px;
- }
-
- .save-dialog-text02{
-  font-size: 16px;
-  color: #ffffff;
-  line-height: 1.5;
-  text-align: center;
-  margin-bottom: 20px;
- }
-
- .save-dialog-text03{
-  font-size: 14px;
-  color: #ffffff;
- }
-
-
- .save-btn{
-  display: flex;
-  gap: 25px;
- }
-
- .save-btn-yes,
- .save-btn-no {
-   font-family: 'Dela Gothic One', sans-serif;
-   color: #ffffff;
-   border: #ffffff solid 1px;
-   width: 50px;
-   /* background-color: #d34040; */
-   text-align: center;
-   font-weight: 500;
-   font-size: 20px;
-   padding: 5px 15px;
- }
-
- .save-btn-yes:hover {
-   background-color: #ffffff;
-   color: #000;
- }
-
- .save-btn-no:hover {
-   background-color: #ffffff;
-   color: #000;
- }
-
-
-
-
-
- /* クリア画面 */
- .result-overlay {
-   display: none;
-   background-color: #000000;
-   position: fixed;
-   /* 3D空間とまったく同じ大きさの透明なスクリーンを作るセット */
-   inset: 0;
-   /* 3D空間とまったく同じ大きさの透明なスクリーンを作るセット */
-   z-index: 90;
- }
-
- .result-overlay-inner {
-   width: 100%;
-   height: 100%;
-   display: flex;
-   flex-direction: column;
-   justify-content: center;
-   align-items: center;
-   color: #ffffff;
- }
-
- .result-overlay-inner-text00{
-  font-size: 58px;
- }
-
- .result-overlay-inner-box{
-  background-color: #ffffff;
-   width: 285px;
-   height: 1px;
-   margin: 10px 0;
- }
-
- .result-overlay-inner-text04{
-  font-size: 24px;
-  margin-bottom: 25px;
- }
-
- .result-overlay-inner-text01{
-  font-size: 16px;
-  margin-bottom: 8px;
- }
-
- .result-overlay-inner-text02{
-  font-size: 16px;
-  margin-bottom: 8px;
- }
-
- .result-overlay-inner-text03{
-  font-size: 16px;
-  margin-bottom: 30px;
- }
-
- .btn-to-title {
-   font-family: 'Dela Gothic One', sans-serif;
-   color: #ffffff;
-   border: #ffffff solid 1px;
-   text-align: center;
-   font-weight: 500;
-   font-size: 20px;
-   padding: 5px 15px;
- }
-
- .btn-to-title:hover {
-   background-color: #ffffff;
-   color: #000;
- }
-
-
-
-
- /* ゲームオーバー画面 */
- .gameover-overlay {
-   display: none;
-   background-color: #000000;
-   position: fixed;
-   /* 3D空間とまったく同じ大きさの透明なスクリーンを作るセット */
-   inset: 0;
-   /* 3D空間とまったく同じ大きさの透明なスクリーンを作るセット */
-   z-index: 80;
- }
-
- .gameover-overlay-inner {
-   width: 100%;
-   height: 100%;
-   color: #ffffff;
-   display: flex;
-   flex-direction: column;
-   justify-content: center;
-   align-items: center;
- }
-
- .gameover-overlay-inner-text01{
-  font-size: 58px;
- }
-
- .gameover-overlay-inner-box{
-   background-color: #ffffff;
-   width: 285px;
-   height: 1px;
-   margin: 10px 0;
- }
-
- .gameover-overlay-inner-text02{
-  font-size: 18px;
-  margin-bottom: 50px;
- }
-
- .btn-gameover-to-title {
-   font-family: 'Dela Gothic One', sans-serif;
-   color: #ffffff;
-   border: #ffffff solid 1px;
-   text-align: center;
-   font-weight: 500;
-   font-size: 20px;
-   padding: 5px 15px;
-
- }
-
- .btn-gameover-to-title:hover {
-   background-color: #ffffff;
-   color: #000;
- }
+  color: #000000;
+  font-weight: 500;
+  font-size: 10px;
+  padding: 2px 18px;
+}
